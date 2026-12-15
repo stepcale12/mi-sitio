@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Computing: lo básico</title>
+<meta name="description" content="Guía breve de los conceptos básicos de la computación en la nube: modelos de servicio, despliegue, características y conceptos clave.">
+<style>
+  :root{
+    --bg:#0f172a; --panel:#2a3311; --card:#16223d; --line:#24345a;
+    --text:#e6ecf7; --muted:#9fb0cf; --accent:#38bdf8; --accent2:#a78bfa; --ok:#34d399;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  .logo{font-weight:700;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:18px;list-style:none;font-size:.92rem;overflow-x:auto}
+  nav ul a{color:var(--muted);white-space:nowrap}
+  nav ul a:hover{color:var(--text)}
+
+  /* Hero */
+  header.hero{padding:84px 0 64px;background:radial-gradient(1000px 400px at 70% -10%,rgba(56,189,248,.18),transparent),radial-gradient(700px 300px at 10% 10%,rgba(167,139,250,.14),transparent)}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:640px;font-size:1.1rem}
+  .btn{display:inline-block;margin-top:26px;background:var(--accent);color:#04121f;font-weight:600;padding:11px 20px;border-radius:10px}
+  .btn:hover{filter:brightness(1.1)}
+
+  /* Sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section h2{font-size:1.8rem;margin-bottom:8px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:32px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:1.1rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .icon{font-size:1.6rem;margin-bottom:10px;display:block}
+  .ex{margin-top:12px;font-size:.85rem;color:var(--text)}
+  .ex b{color:var(--accent)}
+
+  /* Responsibility table */
+  .table-wrap{overflow-x:auto;margin-top:28px}
+  table{width:100%;border-collapse:collapse;min-width:620px;font-size:.92rem}
+  th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;color:var(--muted)}
+  thead th{color:var(--text);background:var(--panel)}
+  .you{color:#fbbf24}
+  .prov{color:var(--ok)}
+  .legend{margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+  /* Analogy */
+  .analogy{background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(167,139,250,.10));border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:24px}
+  .analogy strong{color:var(--accent)}
+
+  /* Glossary */
+  dl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  dl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  dt{font-weight:700;color:var(--accent)}
+  dd{color:var(--muted);font-size:.93rem;margin-top:4px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">☁️ Cloud<span>Básico</span></div>
+    <ul>
+      <li><a href="#que-es">Qué es</a></li>
+      <li><a href="#caracteristicas">Características</a></li>
+      <li><a href="#servicios">Modelos de servicio</a></li>
+      <li><a href="#despliegue">Despliegue</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#proveedores">Proveedores</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Guía introductoria</span>
+    <h1>Computación en la nube,<br><em>explicada de forma simple</em></h1>
+    <p>Qué es la nube, cómo se clasifican sus servicios y qué conceptos necesitas para empezar a usar AWS, Azure o Google Cloud.</p>
+    <a class="btn" href="#que-es">Empezar ↓</a>
+  </div>
+</header>
+
+<section id="que-es">
+  <div class="wrap">
+    <h2>¿Qué es la computación en la nube?</h2>
+    <p class="lead">Es usar recursos de cómputo (servidores, almacenamiento, bases de datos, redes, software) a través de Internet, <strong>bajo demanda</strong> y pagando solo por lo que usas, en lugar de comprar y mantener tu propio hardware.</p>
+    <div class="grid">
+      <div class="card"><span class="icon">💸</span><h3>De CAPEX a OPEX</h3><p>No inviertes por adelantado en servidores: pasas a un gasto operativo mensual según el consumo.</p></div>
+      <div class="card"><span class="icon">⚡</span><h3>Velocidad</h3><p>Un servidor que antes tardaba semanas en comprarse e instalarse se crea en minutos.</p></div>
+      <div class="card"><span class="icon">🌎</span><h3>Alcance global</h3><p>Puedes desplegar tu aplicación en centros de datos de varios continentes, cerca de tus usuarios.</p></div>
+      <div class="card"><span class="icon">📈</span><h3>Escala</h3><p>Aumentas o reduces recursos según la demanda, sin sobredimensionar para el peor caso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="caracteristicas">
+  <div class="wrap">
+    <h2>Las 5 características esenciales</h2>
+    <p class="lead">Según la definición del NIST (Instituto Nacional de Estándares y Tecnología de EE. UU.), un servicio es "nube" si cumple estas cinco condiciones.</p>
+    <div class="grid">
+      <div class="card"><span class="icon">🖱️</span><h3>Autoservicio bajo demanda</h3><p>Tú mismo creas recursos desde una consola o API, sin hablar con nadie del proveedor.</p></div>
+      <div class="card"><span class="icon">🔌</span><h3>Acceso amplio por red</h3><p>Los servicios se usan por Internet desde cualquier dispositivo: PC, celular, otra aplicación.</p></div>
+      <div class="card"><span class="icon">🧩</span><h3>Pool de recursos</h3><p>El hardware del proveedor se comparte entre muchos clientes (multi-tenant), aislados entre sí.</p></div>
+      <div class="card"><span class="icon">↕️</span><h3>Elasticidad rápida</h3><p>Los recursos crecen o se reducen, incluso de forma automática, según la carga.</p></div>
+      <div class="card"><span class="icon">📊</span><h3>Servicio medido</h3><p>Todo se mide (horas de CPU, GB, solicitudes) y se cobra según el uso real.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Modelos de servicio: IaaS, PaaS y SaaS</h2>
+    <p class="lead">La diferencia está en <strong>cuánto gestionas tú</strong> y cuánto gestiona el proveedor.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🏗️</span><h3>IaaS · Infraestructura</h3>
+        <p>Alquilas máquinas virtuales, discos y redes. Tú instalas y administras el sistema operativo y todo lo demás.</p>
+        <p class="ex"><b>Ej.:</b> Google Compute Engine, AWS EC2, Azure Virtual Machines.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🛠️</span><h3>PaaS · Plataforma</h3>
+        <p>Subes tu código y la plataforma se encarga de servidores, sistema operativo y escalado.</p>
+        <p class="ex"><b>Ej.:</b> Firebase, Google App Engine, Cloud Run, Heroku.</p>
+      </div>
+      <div class="card">
+        <span class="icon">📦</span><h3>SaaS · Software</h3>
+        <p>Usas una aplicación terminada desde el navegador. No gestionas nada técnico.</p>
+        <p class="ex"><b>Ej.:</b> Gmail, Google Drive, Zoom, Canva.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capa</th><th>On-premise</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+        <tbody>
+          <tr><td>Aplicación</td><td class="you">Tú</td><td class="you">Tú</td><td class="you">Tú</td><td class="prov">Proveedor</td></tr>
+          <tr><td>Datos</td><td class="you">Tú</td><td class="you">Tú</td><td class="you">Tú</td><td class="you">Tú*</td></tr>
+          <tr><td>Runtime / middleware</td><td class="you">Tú</td><td class="you">Tú</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td></tr>
+          <tr><td>Sistema operativo</td><td class="you">Tú</td><td class="you">Tú</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td></tr>
+          <tr><td>Virtualización</td><td class="you">Tú</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td></tr>
+          <tr><td>Servidores, red y almacenamiento</td><td class="you">Tú</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td><td class="prov">Proveedor</td></tr>
+        </tbody>
+      </table>
+      <p class="legend">* Aun en SaaS, eres responsable de quién accede a tus datos y cómo los usas (modelo de responsabilidad compartida).</p>
+    </div>
+
+    <div class="analogy">
+      🍕 <strong>Analogía de la pizza:</strong> <em>on-premise</em> es hacerla en casa desde cero; <em>IaaS</em> es alquilar una cocina equipada; <em>PaaS</em> es pedir la masa lista y solo poner tus ingredientes; <em>SaaS</em> es pedir la pizza a domicilio.
+    </div>
+  </div>
+</section>
+
+<section id="despliegue">
+  <div class="wrap">
+    <h2>Modelos de despliegue</h2>
+    <p class="lead">Dónde vive la nube y quién la usa.</p>
+    <div class="grid">
+      <div class="card"><span class="icon">🌐</span><h3>Nube pública</h3><p>Infraestructura del proveedor compartida por muchos clientes. La opción más común y económica para empezar.</p></div>
+      <div class="card"><span class="icon">🏢</span><h3>Nube privada</h3><p>Infraestructura dedicada a una sola organización, en su propio centro de datos o en el de un tercero.</p></div>
+      <div class="card"><span class="icon">🔀</span><h3>Nube híbrida</h3><p>Combina privada y pública: por ejemplo, datos sensibles en casa y picos de carga en la nube pública.</p></div>
+      <div class="card"><span class="icon">☁️☁️</span><h3>Multicloud</h3><p>Usar más de un proveedor público a la vez, para evitar dependencia o aprovechar lo mejor de cada uno.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="conceptos">
+  <div class="wrap">
+    <h2>Conceptos clave</h2>
+    <p class="lead">El vocabulario mínimo para moverte en cualquier consola de nube.</p>
+    <dl>
+      <div><dt>Región y zona</dt><dd>Una región es un área geográfica (ej. <code>southamerica-east1</code>, São Paulo). Cada región tiene varias zonas: centros de datos independientes para tolerar fallos.</dd></div>
+      <div><dt>Máquina virtual (VM)</dt><dd>Un servidor completo emulado por software sobre hardware físico compartido. Tiene su propio sistema operativo.</dd></div>
+      <div><dt>Contenedor</dt><dd>Empaqueta una aplicación con sus dependencias y comparte el kernel del host. Más liviano y rápido de iniciar que una VM (ej. Docker).</dd></div>
+      <div><dt>Kubernetes</dt><dd>Orquestador que despliega, escala y reinicia contenedores automáticamente en un clúster de máquinas.</dd></div>
+      <div><dt>Serverless</dt><dd>Ejecutas código sin gestionar servidores; el proveedor escala de cero a miles de instancias y cobra por ejecución (ej. Cloud Run, Cloud Functions).</dd></div>
+      <div><dt>Almacenamiento de objetos</dt><dd>Guarda archivos (imágenes, videos, backups) en "buckets" accesibles por URL o API (ej. Cloud Storage, Amazon S3).</dd></div>
+      <div><dt>IAM</dt><dd>Gestión de identidades y accesos: define quién puede hacer qué sobre cada recurso, siguiendo el principio de mínimo privilegio.</dd></div>
+      <div><dt>Escalado horizontal vs. vertical</dt><dd>Horizontal: agregar más máquinas. Vertical: darle más CPU/RAM a la misma máquina.</dd></div>
+      <div><dt>Alta disponibilidad</dt><dd>Diseñar el sistema para que siga funcionando aunque falle un componente, repartiéndolo en varias zonas.</dd></div>
+      <div><dt>CDN</dt><dd>Red de servidores repartidos por el mundo que guarda copias de tu contenido cerca del usuario. Este mismo sitio se sirve así con Firebase Hosting.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="proveedores">
+  <div class="wrap">
+    <h2>Principales proveedores</h2>
+    <p class="lead">Los tres grandes ofrecen servicios equivalentes con nombres distintos.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Servicio</th><th>Google Cloud</th><th>AWS</th><th>Microsoft Azure</th></tr></thead>
+        <tbody>
+          <tr><td>Máquinas virtuales</td><td>Compute Engine</td><td>EC2</td><td>Virtual Machines</td></tr>
+          <tr><td>Almacenamiento de objetos</td><td>Cloud Storage</td><td>S3</td><td>Blob Storage</td></tr>
+          <tr><td>Kubernetes gestionado</td><td>GKE</td><td>EKS</td><td>AKS</td></tr>
+          <tr><td>Funciones serverless</td><td>Cloud Run functions</td><td>Lambda</td><td>Azure Functions</td></tr>
+          <tr><td>Base de datos SQL</td><td>Cloud SQL</td><td>RDS</td><td>Azure SQL Database</td></tr>
+          <tr><td>Data warehouse</td><td>BigQuery</td><td>Redshift</td><td>Synapse Analytics</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Hecho por Walther Colque · Publicado con Firebase Hosting en Google Cloud ☁️
+  </div>
+</footer>
+
+</body>
+</html>
